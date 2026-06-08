@@ -3,12 +3,17 @@ Rails.application.routes.draw do
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get "up" => "rails/health#show", as: :rails_health_check
+  get "/tasks", to: "tasks#index"
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
+  get "/tasks/new",  to: "tasks#new"
+  get "/tasks/:id", to: "tasks#show"
+  post "/tasks",      to: "tasks#create"
   # Defines the root path route ("/")
   # root "posts#index"
+  get   "/tasks/:id/edit", to: "tasks#edit"
+  patch "/tasks/:id",      to: "tasks#update"
+  delete "/tasks/:id", to: "tasks#destroy"
 end

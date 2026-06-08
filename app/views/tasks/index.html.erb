@@ -1,0 +1,7 @@
+<h1>Tasks</h1>
+
+<% @tasks.each do |task| %>
+  <p><%= link_to task.title, "/tasks/#{task.id}" %> — <%= task.completed ? "✅" : "❌" %></p>
+    <%= button_to "Delete", "/tasks/#{task.id}", method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+
+<% end %>

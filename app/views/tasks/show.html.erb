@@ -1,0 +1,5 @@
+<h1><%= @task.title %></h1>
+<p><%= @task.details %></p>
+<p>Completed : <%= @task.completed ? "Yes" : "No" %></p>
+
+<%= link_to "Edit", "/tasks/#{@task.id}/edit" %>
